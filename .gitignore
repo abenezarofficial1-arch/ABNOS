@@ -1,0 +1,9 @@
+build/
+iso_root/
+*.o
+*.d
+*.elf
+*.iso
+*.img
+*.log
+__pycache__/

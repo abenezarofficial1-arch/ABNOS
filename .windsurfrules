@@ -1,0 +1,18 @@
+ABN OS — working rules (see docs/AI_CONTEXT.md for the full version)
+
+1. Never claim a feature works unless it was built and booted. Compiling is not
+   working. Booting in QEMU is not booting in VirtualBox.
+2. Never invent functionality, fake output, or optimistic status lines. Boot
+   status must come from a real abn_status_t.
+3. Never hide errors: propagate abn_status_t or call abn_panic().
+4. Do not change the layer architecture or the boot protocol without updating
+   ARCHITECTURE.md in the same change.
+5. Every subsystem: purpose, interface header, implementation, test method,
+   documentation.
+6. Freestanding C11, no libc, no dynamic allocation in v0, no SSE, -Werror.
+7. x86_64-specific code only under src/arch/x86_64 and include/arch/x86_64.
+8. Test loop for every change: edit -> make -> make iso -> QEMU BIOS + UEFI ->
+   read the serial log -> fix.
+9. Update ROADMAP.md statuses only with what was actually observed.
+10. Keep v0 scope: no shell, no filesystem, no user space, no GUI toolkit, no
+    networking, no AI. Those belong to later generations.
